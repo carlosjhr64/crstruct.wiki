@@ -15,7 +15,7 @@ the class a good fit for settings,
 options, and small records that get
 filled in once and then passed around.
 
-- Version `1.0.261219`, Ruby `~> 4.0`.
+- Version `2.0.261219`, Ruby `~> 4.0`.
 - Gem: `gem install crstruct`
 - Source:
   https://github.com/carlosjhr64/crstruct
@@ -111,7 +111,7 @@ equality is still Ruby's default
 identity. If you need to compare
 contents, compare `each.to_h`.
 
-## Copying, freezing, and Marshal
+## Copying, freezing, and serialization
 
 `dup` and `clone` both carry the set
 attributes, and the write-once rule
@@ -138,6 +138,32 @@ keeps both its values and its rules:
 keys that were still open stay open, and
 unregistered keys stay refused. Shared
 values and cycles survive the trip too.
+
+YAML works the same way, and the dump is
+pleasant to read: an `Open` writes its
+attributes directly, while a `Registered`
+keeps its keys and attributes in separate
+sections, so an attribute may even be
+named `keys`. Loading is a `safe_load`
+with the class permitted, as with any
+custom Ruby class.
+
+```ruby
+require 'yaml'
+
+yaml = YAML.dump(r)
+loaded = YAML.safe_load(
+  yaml, permitted_classes: [CRStruct::Registered]
+)
+loaded.name #=> "Ada"
+```
+
+A hand-edited file doesn't get around the
+rules, either. Registered keys go through
+the same validation as `Registered.new`,
+and an attribute that isn't registered, or
+that names a public or internal method,
+raises on load.
 
 If you subclass CRStruct and give the
 subclass state of its own, that state is
