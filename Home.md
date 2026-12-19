@@ -139,6 +139,15 @@ keys that were still open stay open, and
 unregistered keys stay refused. Shared
 values and cycles survive the trip too.
 
+If you subclass CRStruct and give the
+subclass state of its own, that state is
+yours to marshal. CRStruct stores the
+attributes and registered keys it knows
+about, so a subclass with its own instance
+variables needs to extend `marshal_dump`
+and `marshal_load` itself, building on
+`super`.
+
 ## Names you can't use
 
 An attribute can't take the name of a
