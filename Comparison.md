@@ -134,6 +134,70 @@ and the program has to remember to do it.
   aren't, or when the schema varies per
   instance.
 
+## Elsewhere on RubyGems
+
+The field around CRStruct is crowded, but
+almost everything falls into three camps.
+
+**Finished at birth.** These are `Data`
+alternatives, mostly older than `Data` itself
+or adding types on top of it. [dry-struct] is
+the giant, with typed attributes, coercion,
+and four runtime dependencies.
+[immutable-struct], [values], and
+[value_semantics] are the lighter value-object
+gems, and Sorbet's `T::Struct` and
+`T::ImmutableStruct` cover the typed end.
+Newer gems like [structure] and [lean_struct]
+build on `Data` or `Struct` and add validation.
+All of them want the whole record at
+construction, and all of them give you value
+equality.
+
+**OpenStruct, but faster or nested.**
+[recursive-open-struct] turns nested hashes
+into nested structs, while [hashugar],
+[fast_open_struct], and [classy_struct] chase
+performance. Much of that camp hasn't been
+touched in a decade. The interesting exception
+is [closed_struct], which takes a Hash and
+gives back something immutable that only
+responds to the keys it was given. It's the
+closest in spirit, but the Hash has to be
+complete first, so there's no filling in
+stages.
+
+**Write-once attributes.** [setonce] is
+literally `attr_accessor`, but the attribute
+can only be set once. [attr_immutable] even
+hides the value in a closure, the same trick
+CRStruct uses, though it applies to attributes
+you declare on your own class rather than a
+struct you fill in. [quiescent] does assign-once
+constants that lock on first read.
+
+So the pieces exist separately: write-once at
+the attribute level, immutability at the
+whole-record level. CRStruct's corner is the
+middle, an open or registered struct filled in
+one attribute at a time, each attribute locking
+as it lands, with no Hash underneath.
+
+[dry-struct]: https://rubygems.org/gems/dry-struct
+[immutable-struct]: https://rubygems.org/gems/immutable-struct
+[values]: https://rubygems.org/gems/values
+[value_semantics]: https://rubygems.org/gems/value_semantics
+[structure]: https://rubygems.org/gems/structure
+[lean_struct]: https://rubygems.org/gems/lean_struct
+[recursive-open-struct]: https://rubygems.org/gems/recursive-open-struct
+[hashugar]: https://rubygems.org/gems/hashugar
+[fast_open_struct]: https://rubygems.org/gems/fast_open_struct
+[classy_struct]: https://rubygems.org/gems/classy_struct
+[closed_struct]: https://rubygems.org/gems/closed_struct
+[setonce]: https://rubygems.org/gems/setonce
+[attr_immutable]: https://rubygems.org/gems/attr_immutable
+[quiescent]: https://rubygems.org/gems/quiescent
+
 The one-line version: Data is a record that's
 finished when it's born, Struct is a record
 that never finishes, and CRStruct is a record
