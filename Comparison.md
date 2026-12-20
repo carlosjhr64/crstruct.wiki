@@ -2,7 +2,7 @@
 
 Five ways to hold named values in Ruby,
 checked live on Ruby 4.0.7 against CRStruct
-2.0.261219. They differ less in what they
+2.0.261220. They differ less in what they
 hold than in three questions: when is the
 set of names decided, can a value change
 after it's set, and where do the values

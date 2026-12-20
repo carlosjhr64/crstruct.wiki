@@ -15,7 +15,7 @@ the class a good fit for settings,
 options, and small records that get
 filled in once and then passed around.
 
-- Version `2.0.261219`, Ruby `~> 4.0`.
+- Version `2.0.261220`, Ruby `~> 4.0`.
 - Gem: `gem install crstruct`
 - Source:
   https://github.com/carlosjhr64/crstruct
