@@ -23,7 +23,10 @@ filled in once and then passed around.
 The README has the short version. This
 page goes a little further: what the
 library promises, and where those
-promises stop.
+promises stop. For how CRStruct sits
+alongside Ruby's own `Hash`, `Struct`,
+`OpenStruct`, and `Data`, see
+[[the comparison|Comparison]].
 
 ## `CRStruct::Open`
 
